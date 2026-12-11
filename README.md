@@ -1,6 +1,6 @@
-# Lottery Results — 12 lotteries, every draw, CSV
+# Lottery Results — US and European lotteries, every draw, CSV
 
-Historical draw results for 12 US and European lotteries, one CSV file per game, **updated daily** after new draws.
+Historical draw results for US and European lotteries, one CSV file per game, **updated daily** after new draws.
 The data is maintained by [lotto-predictions.com](https://lotto-predictions.com/en/), where you can browse every draw with the full prize breakdown, number statistics and frequency charts.
 
 | Game | Country | Since | Draws | File | On the site | Kaggle |

@@ -1,16 +1,44 @@
 {
-  "title": "Lottery Results: 12 US and European Lotteries, Every Draw (CSV)",
+  "title": "Lottery Results: US and European Lotteries, Every Draw (CSV)",
   "upload_type": "dataset",
-  "description": "<p>Historical draw results for 12 lotteries — Powerball, Mega Millions, EuroMillions, Eurojackpot, EuroDreams, Polish Lotto, Lotto Plus, Mini Lotto, Ekstra Pensja, Ekstra Premia, La Primitiva and El Gordo de la Primitiva — one CSV file per game, one row per draw: draw number, date, winning numbers, bonus numbers, jackpot amount, currency and number of jackpot winners.</p><p>The data is collected from official results and maintained by <a href=\"https://lotto-predictions.com/en/\">lotto-predictions.com</a>, where every draw can be browsed with the full prize breakdown, number statistics and frequency charts. File format and notes for each game are in README.md.</p><p>This record is a quarterly snapshot of the GitHub repository <a href=\"https://github.com/lottopredictions/lottery-results\">lottopredictions/lottery-results</a>, which is updated daily (also on <a href=\"https://huggingface.co/datasets/lottopredictions/lottery-results\">Hugging Face</a> and <a href=\"https://www.kaggle.com/lottopredictions/datasets\">Kaggle</a>).</p><p>Lottery draws are random and independent: past results do not predict future draws. Lotto Predictions is an independent statistics site, not affiliated with any official lottery operator.</p>",
+  "description": "<p>Historical draw results for US and European lotteries — Powerball, Mega Millions, EuroMillions, Eurojackpot, Polish Lotto, La Primitiva and more — one CSV file per game, one row per draw: draw number, date, winning numbers, bonus numbers, jackpot amount, currency and number of jackpot winners.</p><p>The data is collected from official results and maintained by <a href=\"https://lotto-predictions.com/en/\">lotto-predictions.com</a>, where every draw can be browsed with the full prize breakdown, number statistics and frequency charts. File format and notes for each game are in README.md.</p><p>This record is a quarterly snapshot of the GitHub repository <a href=\"https://github.com/lottopredictions/lottery-results\">lottopredictions/lottery-results</a>, which is updated daily (also on <a href=\"https://huggingface.co/datasets/lottopredictions/lottery-results\">Hugging Face</a> and <a href=\"https://www.kaggle.com/lottopredictions/datasets\">Kaggle</a>).</p><p>Lottery draws are random and independent: past results do not predict future draws. Lotto Predictions is an independent statistics site, not affiliated with any official lottery operator.</p>",
   "creators": [
-    {"name": "Lotto Predictions", "affiliation": "lotto-predictions.com"}
+    {
+      "name": "Lotto Predictions",
+      "affiliation": "lotto-predictions.com"
+    }
   ],
   "access_right": "open",
   "license": "cc-by-4.0",
-  "keywords": ["lottery", "lottery results", "draw history", "Powerball", "Mega Millions", "EuroMillions", "Eurojackpot", "Lotto", "La Primitiva", "open data", "CSV", "time series"],
+  "keywords": [
+    "lottery",
+    "lottery results",
+    "draw history",
+    "Powerball",
+    "Mega Millions",
+    "EuroMillions",
+    "Eurojackpot",
+    "Lotto",
+    "La Primitiva",
+    "open data",
+    "CSV",
+    "time series"
+  ],
   "related_identifiers": [
-    {"identifier": "https://lotto-predictions.com/en/", "relation": "isSupplementTo", "resource_type": "other"},
-    {"identifier": "https://github.com/lottopredictions/lottery-results", "relation": "isSupplementTo", "resource_type": "dataset"},
-    {"identifier": "https://huggingface.co/datasets/lottopredictions/lottery-results", "relation": "isIdenticalTo", "resource_type": "dataset"}
+    {
+      "identifier": "https://lotto-predictions.com/en/",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/lottopredictions/lottery-results",
+      "relation": "isSupplementTo",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/lottopredictions/lottery-results",
+      "relation": "isIdenticalTo",
+      "resource_type": "dataset"
+    }
   ]
 }
