@@ -18,6 +18,7 @@ The data is maintained by [lotto-predictions.com](https://lotto-predictions.com/
 | La Primitiva | Spain | 1985 | 4,200+ | [CSV](data/la-primitiva-results.csv) | [results](https://lotto-predictions.com/en/la-primitiva/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/la-primitiva-results) |
 | El Gordo de la Primitiva | Spain | 2005 | 1,100+ | [CSV](data/elgordodelaprimitiva-results.csv) | [results](https://lotto-predictions.com/en/elgordodelaprimitiva/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/elgordodelaprimitiva-results) |
 | Bonoloto | Spain | 1988 | 9,400+ | [CSV](data/bonoloto-results.csv) | [results](https://lotto-predictions.com/en/bonoloto/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/bonoloto-results) |
+| Lototurf | Spain | 2005 | 1,500+ | [CSV](data/lototurf-results.csv) | [results](https://lotto-predictions.com/en/lototurf/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/lototurf-results) |
 
 ## File format
 
@@ -135,6 +136,19 @@ print(df.head())
 - Draws were held 4 times a week (1988–2015), 6 times a week from March 2015 and daily since September 25, 2022.
 - Until 2016 `jackpot` is mostly filled only for draws where the top prize was won; from 2017 it is available for almost every draw. Amounts from the peseta era are converted to euros.
 - No draws were held from March 15 to May 24, 2020 (COVID-19 pause).
+
+### Lototurf
+- **Format:** 6/31 + horse number 1–12 + Reintegro 0–9 · **Draws:** Sundays and other race days (about 80 a year) · **Columns:** `n1`, `n2`, `n3`, `n4`, `n5`, `n6`, `horse`, `reintegro`
+  - `horse` — Winning horse number (1–12): the horse that won the Lototurf race
+  - `reintegro` — Reintegro digit (0–9)
+- `draw_number` is a running number since the first draw on October 23, 2005 (the official Spanish numbering restarts every year).
+- The horse number is not drawn from a drum: it is the number of the horse that finishes first in the Lototurf race. Four races ended in a dead heat with two winning horses; `horse` holds one of them (July 9, 2006: 5 and 8; November 4, 2007: 10 and 8; December 4, 2020: 5 and 11; December 5, 2021: 1 and 2).
+- The Reintegro digit is drawn from a separate drum; players do not choose it, the terminal assigns it to the ticket.
+- The top prize tier is 6 numbers + the horse number; `jackpot_winners` counts winning bets in that tier.
+- Draws were held on Sundays only in 2005–2006; since 2007 there are also draws on other race days (most often Thursday).
+- Until 2016 `jackpot` is mostly filled only for draws where the top prize was won (and for most draws of 2011–2012); from 2017 it is available for every draw.
+- After the jackpot is won, a new cycle starts with a guaranteed top prize: €500,000 since June 27, 2026 (previously €1,000,000).
+- No draws were held from May 31 to August 15, 2015 and from March 15 to June 3, 2020 (COVID-19 pause).
 
 ## Extended data
 
