@@ -17,6 +17,7 @@ The data is maintained by [lotto-predictions.com](https://lotto-predictions.com/
 | Ekstra Premia | Poland | 2019 | 2,700+ | [CSV](data/ekstra-premia-results.csv) | [results](https://lotto-predictions.com/en/ekstra-premia/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/ekstra-premia-results) |
 | La Primitiva | Spain | 1985 | 4,200+ | [CSV](data/la-primitiva-results.csv) | [results](https://lotto-predictions.com/en/la-primitiva/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/la-primitiva-results) |
 | El Gordo de la Primitiva | Spain | 2005 | 1,100+ | [CSV](data/elgordodelaprimitiva-results.csv) | [results](https://lotto-predictions.com/en/elgordodelaprimitiva/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/elgordodelaprimitiva-results) |
+| Bonoloto | Spain | 1988 | 9,400+ | [CSV](data/bonoloto-results.csv) | [results](https://lotto-predictions.com/en/bonoloto/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/bonoloto-results) |
 
 ## File format
 
@@ -125,6 +126,16 @@ print(df.head())
 - Jackpot amounts are available from July 2009; the official results do not publish them for earlier draws.
 - No draws were held from March 15 to May 31, 2020 (COVID-19 pause).
 
+### Bonoloto
+- **Format:** 6/49 + Complementario + Reintegro 0–9 · **Draws:** daily · **Columns:** `n1`, `n2`, `n3`, `n4`, `n5`, `n6`, `complementario`, `reintegro`
+  - `complementario` — Complementario (7th ball from the 1–49 drum)
+  - `reintegro` — Reintegro digit (0–9)
+- `draw_number` is a running number since the first draw on February 28, 1988 (the official Spanish numbering restarts every year).
+- The Reintegro digit is empty before June 23, 1991 (draw 689).
+- Draws were held 4 times a week (1988–2015), 6 times a week from March 2015 and daily since September 25, 2022.
+- Until 2016 `jackpot` is mostly filled only for draws where the top prize was won; from 2017 it is available for almost every draw. Amounts from the peseta era are converted to euros.
+- No draws were held from March 15 to May 24, 2020 (COVID-19 pause).
+
 ## Extended data
 
 These files have the basic fields. On [lotto-predictions.com](https://lotto-predictions.com/en/player-guide/lottery-results/) you can also download an extended CSV with the sum of the main numbers, odd/even and low/high counts, and combination patterns for every draw.
@@ -136,4 +147,3 @@ These files have the basic fields. On [lotto-predictions.com](https://lotto-pred
 ## Disclaimer
 
 Lotto Predictions is an independent statistics site. It is not affiliated with, sponsored or endorsed by any official lottery operator. Results are collected from official sources and checked, but always confirm winning numbers with the official lottery.
-Lottery draws are random and independent: past results do not predict future draws.
