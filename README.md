@@ -19,6 +19,7 @@ The data is maintained by [lotto-predictions.com](https://lotto-predictions.com/
 | El Gordo de la Primitiva | Spain | 2005 | 1,100+ | [CSV](data/elgordodelaprimitiva-results.csv) | [results](https://lotto-predictions.com/en/elgordodelaprimitiva/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/elgordodelaprimitiva-results) |
 | Bonoloto | Spain | 1988 | 9,400+ | [CSV](data/bonoloto-results.csv) | [results](https://lotto-predictions.com/en/bonoloto/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/bonoloto-results) |
 | Lototurf | Spain | 2005 | 1,500+ | [CSV](data/lototurf-results.csv) | [results](https://lotto-predictions.com/en/lototurf/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/lototurf-results) |
+| UK Lotto | United Kingdom | 1994 | 3,200+ | [CSV](data/lotto-uk-results.csv) | [results](https://lotto-predictions.com/en/lotto-uk/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/lotto-uk-results) |
 
 ## File format
 
@@ -33,6 +34,7 @@ UTF-8 CSV, comma-separated, one row per draw, newest draw first.
 | `jackpot` | Jackpot amount for the draw (empty if unknown) |
 | `currency` | Currency of the jackpot |
 | `jackpot_winners` | Number of winning tickets in the top prize tier |
+| `round2_*` | UK Lotto only: numbers, Bonus Ball and jackpot winners of Round 2 (since June 10, 2026) |
 
 Quick start (Python):
 
@@ -149,6 +151,26 @@ print(df.head())
 - Until 2016 `jackpot` is mostly filled only for draws where the top prize was won (and for most draws of 2011–2012); from 2017 it is available for every draw.
 - After the jackpot is won, a new cycle starts with a guaranteed top prize: €500,000 since June 27, 2026 (previously €1,000,000).
 - No draws were held from May 31 to August 15, 2015 and from March 15 to June 3, 2020 (COVID-19 pause).
+
+### UK Lotto
+- **Format:** 6/59 + Bonus Ball from the same drum, two rounds per draw · **Draws:** Wednesday and Saturday · **Columns:** `n1`, `n2`, `n3`, `n4`, `n5`, `n6`, `bonus`, `round2_n1`, `round2_n2`, `round2_n3`, `round2_n4`, `round2_n5`, `round2_n6`, `round2_bonus`
+  - `bonus` — Bonus Ball (drawn from the same drum after the main numbers)
+  - `round2_n1` — Round 2: main number 1 (ascending order; empty before June 10, 2026)
+  - `round2_n2` — Round 2: main number 2 (ascending order; empty before June 10, 2026)
+  - `round2_n3` — Round 2: main number 3 (ascending order; empty before June 10, 2026)
+  - `round2_n4` — Round 2: main number 4 (ascending order; empty before June 10, 2026)
+  - `round2_n5` — Round 2: main number 5 (ascending order; empty before June 10, 2026)
+  - `round2_n6` — Round 2: main number 6 (ascending order; empty before June 10, 2026)
+  - `round2_bonus` — Round 2: Bonus Ball (empty before June 10, 2026)
+  - `jackpot` — Jackpot amount for the draw, shared by both rounds
+  - `jackpot_winners` — Number of winning tickets with 6 matches (Round 1 since June 10, 2026)
+  - `round2_jackpot_winners` — Round 2: number of winning tickets with 6 matches (empty before June 10, 2026)
+- Since June 10, 2026 (draw 3179) every draw has two rounds: one line plays in both, and each round has its own 6 numbers and Bonus Ball. Round 1 is in `n1`–`n6` and `bonus`, Round 2 is in the `round2_*` columns, which are empty for earlier draws.
+- The jackpot is shared by both rounds; `jackpot_winners` and `round2_jackpot_winners` count Match 6 winners in each round.
+- Number range: 1–49 until October 7, 2015 (draw 2065), 1–59 since October 10, 2015 (draw 2066). Filter by date if you analyze one format.
+- The Bonus Ball is not picked by players; it only counts for the Match 5 + Bonus prize.
+- Draws were held on Saturdays only until February 1997; Wednesday draws started on February 5, 1997.
+- If nobody matches 6 numbers in a "Must Be Won" draw, the jackpot is shared among the lower prize tiers: `jackpot` holds the amount and the winner columns show 0.
 
 ## Extended data
 
