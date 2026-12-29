@@ -20,6 +20,7 @@ The data is maintained by [lotto-predictions.com](https://lotto-predictions.com/
 | Bonoloto | Spain | 1988 | 9,400+ | [CSV](data/bonoloto-results.csv) | [results](https://lotto-predictions.com/en/bonoloto/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/bonoloto-results) |
 | Lototurf | Spain | 2005 | 1,500+ | [CSV](data/lototurf-results.csv) | [results](https://lotto-predictions.com/en/lototurf/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/lototurf-results) |
 | UK Lotto | United Kingdom | 1994 | 3,200+ | [CSV](data/lotto-uk-results.csv) | [results](https://lotto-predictions.com/en/lotto-uk/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/lotto-uk-results) |
+| Thunderball | United Kingdom | 1999 | 4,000+ | [CSV](data/thunderball-results.csv) | [results](https://lotto-predictions.com/en/thunderball/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/thunderball-results) |
 
 ## File format
 
@@ -30,7 +31,7 @@ UTF-8 CSV, comma-separated, one row per draw, newest draw first.
 | `draw_number` | Draw number |
 | `draw_date` | Draw date (YYYY-MM-DD) |
 | `n1` … `n6` / `white1` … `white5` | Main numbers in ascending order |
-| game-specific columns | Bonus numbers (Powerball, Mega Ball, Lucky Stars, Euro Numbers, Dream Number, clave, complementario, reintegro, bonus) and multipliers — see notes below |
+| game-specific columns | Bonus numbers (Powerball, Mega Ball, Lucky Stars, Euro Numbers, Dream Number, Thunderball, clave, complementario, reintegro, bonus) and multipliers — see notes below |
 | `jackpot` | Jackpot amount for the draw (empty if unknown) |
 | `currency` | Currency of the jackpot |
 | `jackpot_winners` | Number of winning tickets in the top prize tier |
@@ -171,6 +172,14 @@ print(df.head())
 - The Bonus Ball is not picked by players; it only counts for the Match 5 + Bonus prize.
 - Draws were held on Saturdays only until February 1997; Wednesday draws started on February 5, 1997.
 - If nobody matches 6 numbers in a "Must Be Won" draw, the jackpot is shared among the lower prize tiers: `jackpot` holds the amount and the winner columns show 0.
+
+### Thunderball
+- **Format:** 5/39 + Thunderball 1/14 · **Draws:** Tuesday, Wednesday, Friday and Saturday · **Columns:** `n1`, `n2`, `n3`, `n4`, `n5`, `thunderball`
+  - `thunderball` — Thunderball (1–14, drawn from a separate drum)
+  - `jackpot` — Top prize for one winning ticket (fixed)
+  - `jackpot_winners` — Number of winning tickets with 5 matches + the Thunderball
+- Main number range: 1–34 until 8 May 2010 (draw 964), 1–39 since 12 May 2010 (draw 965); the Thunderball has always been 1–14. Filter by date if you analyze one format.
+- The top prize is fixed: £250,000 until 8 May 2010 and £500,000 since 12 May 2010. `jackpot` holds this prize for one ticket and does not roll over; `jackpot_winners` shows how many tickets won it.
 
 ## Extended data
 
