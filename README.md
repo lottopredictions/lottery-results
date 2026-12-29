@@ -5,7 +5,7 @@ The data is maintained by [lotto-predictions.com](https://lotto-predictions.com/
 
 | Game | Country | Since | Draws | File | On the site | Kaggle |
 |---|---|---|---|---|---|---|
-| Powerball | USA (and the UK since July 2026) | 1992 | 3,800+ | [CSV](data/powerball-results.csv) | [results](https://lotto-predictions.com/en/powerball/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/powerball-results) |
+| Powerball | USA (and the UK since July 2026) | 1992 | 3,900+ | [CSV](data/powerball-results.csv) | [results](https://lotto-predictions.com/en/powerball/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/powerball-results) |
 | Mega Millions | USA | 1996 | 3,000+ | [CSV](data/mega-millions-results.csv) | [results](https://lotto-predictions.com/en/mega-millions/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/mega-millions-results) |
 | EuroMillions | 9 European countries (UK, France, Spain, Ireland and others) | 2004 | 2,000+ | [CSV](data/euromillions-results.csv) | [results](https://lotto-predictions.com/en/euromillions/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/euromillions-results) |
 | Eurojackpot | 19 European countries | 2012 | 1,000+ | [CSV](data/eurojackpot-results.csv) | [results](https://lotto-predictions.com/en/eurojackpot/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/eurojackpot-results) |
