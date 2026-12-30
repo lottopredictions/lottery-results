@@ -21,6 +21,7 @@ The data is maintained by [lotto-predictions.com](https://lotto-predictions.com/
 | Lototurf | Spain | 2005 | 1,500+ | [CSV](data/lototurf-results.csv) | [results](https://lotto-predictions.com/en/lototurf/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/lototurf-results) |
 | UK Lotto | United Kingdom | 1994 | 3,200+ | [CSV](data/lotto-uk-results.csv) | [results](https://lotto-predictions.com/en/lotto-uk/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/lotto-uk-results) |
 | Thunderball | United Kingdom | 1999 | 4,000+ | [CSV](data/thunderball-results.csv) | [results](https://lotto-predictions.com/en/thunderball/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/thunderball-results) |
+| Set For Life | United Kingdom | 2019 | 810+ | [CSV](data/set-for-life-results.csv) | [results](https://lotto-predictions.com/en/set-for-life/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/set-for-life-results) |
 
 ## File format
 
@@ -31,7 +32,7 @@ UTF-8 CSV, comma-separated, one row per draw, newest draw first.
 | `draw_number` | Draw number |
 | `draw_date` | Draw date (YYYY-MM-DD) |
 | `n1` … `n6` / `white1` … `white5` | Main numbers in ascending order |
-| game-specific columns | Bonus numbers (Powerball, Mega Ball, Lucky Stars, Euro Numbers, Dream Number, Thunderball, clave, complementario, reintegro, bonus) and multipliers — see notes below |
+| game-specific columns | Bonus numbers (Powerball, Mega Ball, Lucky Stars, Euro Numbers, Dream Number, Thunderball, Life Ball, clave, complementario, reintegro, bonus) and multipliers — see notes below |
 | `jackpot` | Jackpot amount for the draw (empty if unknown) |
 | `currency` | Currency of the jackpot |
 | `jackpot_winners` | Number of winning tickets in the top prize tier |
@@ -180,6 +181,14 @@ print(df.head())
   - `jackpot_winners` — Number of winning tickets with 5 matches + the Thunderball
 - Main number range: 1–34 until 8 May 2010 (draw 964), 1–39 since 12 May 2010 (draw 965); the Thunderball has always been 1–14. Filter by date if you analyze one format.
 - The top prize is fixed: £250,000 until 8 May 2010 and £500,000 since 12 May 2010. `jackpot` holds this prize for one ticket and does not roll over; `jackpot_winners` shows how many tickets won it.
+
+### Set For Life
+- **Format:** 5/47 + Life Ball 1/10 · **Draws:** Monday and Thursday · **Columns:** `n1`, `n2`, `n3`, `n4`, `n5`, `life_ball`
+  - `life_ball` — Life Ball (1–10, drawn separately from the main numbers)
+  - `jackpot` — Top prize for one winning ticket: total of £10,000 a month for 30 years (fixed)
+  - `jackpot_winners` — Number of winning tickets with 5 matches + the Life Ball
+- The format has not changed since the first draw on 18 March 2019: 5 main numbers from 1–47 and a Life Ball from 1–10.
+- The top prize is fixed and paid monthly: £10,000 a month for 30 years. `jackpot` holds the total of these payments for one ticket, 3,600,000, and does not roll over; `jackpot_winners` shows how many tickets won it.
 
 ## Extended data
 
