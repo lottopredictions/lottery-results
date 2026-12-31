@@ -22,6 +22,7 @@ The data is maintained by [lotto-predictions.com](https://lotto-predictions.com/
 | UK Lotto | United Kingdom | 1994 | 3,200+ | [CSV](data/lotto-uk-results.csv) | [results](https://lotto-predictions.com/en/lotto-uk/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/lotto-uk-results) |
 | Thunderball | United Kingdom | 1999 | 4,000+ | [CSV](data/thunderball-results.csv) | [results](https://lotto-predictions.com/en/thunderball/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/thunderball-results) |
 | Set For Life | United Kingdom | 2019 | 810+ | [CSV](data/set-for-life-results.csv) | [results](https://lotto-predictions.com/en/set-for-life/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/set-for-life-results) |
+| Health Lottery | United Kingdom | 2011 | 3,400+ | [CSV](data/health-lottery-results.csv) | [results](https://lotto-predictions.com/en/health-lottery/results/) | [Kaggle](https://www.kaggle.com/datasets/lottopredictions/health-lottery-results) |
 
 ## File format
 
@@ -32,10 +33,10 @@ UTF-8 CSV, comma-separated, one row per draw, newest draw first.
 | `draw_number` | Draw number |
 | `draw_date` | Draw date (YYYY-MM-DD) |
 | `n1` … `n6` / `white1` … `white5` | Main numbers in ascending order |
-| game-specific columns | Bonus numbers (Powerball, Mega Ball, Lucky Stars, Euro Numbers, Dream Number, Thunderball, Life Ball, clave, complementario, reintegro, bonus) and multipliers — see notes below |
+| game-specific columns | Bonus numbers (Powerball, Mega Ball, Lucky Stars, Euro Numbers, Dream Number, Thunderball, Life Ball, Bonus Ball, clave, complementario, reintegro, bonus) and multipliers — see notes below |
 | `jackpot` | Jackpot amount for the draw (empty if unknown) |
 | `currency` | Currency of the jackpot |
-| `jackpot_winners` | Number of winning tickets in the top prize tier |
+| `jackpot_winners` | Number of winning tickets in the top prize tier (not published for Health Lottery) |
 | `round2_*` | UK Lotto only: numbers, Bonus Ball and jackpot winners of Round 2 (since June 10, 2026) |
 
 Quick start (Python):
@@ -189,6 +190,19 @@ print(df.head())
   - `jackpot_winners` — Number of winning tickets with 5 matches + the Life Ball
 - The format has not changed since the first draw on 18 March 2019: 5 main numbers from 1–47 and a Life Ball from 1–10.
 - The top prize is fixed and paid monthly: £10,000 a month for 30 years. `jackpot` holds the total of these payments for one ticket, 3,600,000, and does not roll over; `jackpot_winners` shows how many tickets won it.
+
+### Health Lottery
+- **Format:** 5/50 + Bonus Ball from the same drum · **Draws:** daily (since June 2025) · **Columns:** `n1`, `n2`, `n3`, `n4`, `n5`, `bonus_ball`
+  - `draw_number` — Running draw number since the first draw
+  - `bonus_ball` — Bonus Ball (drawn from the same drum after the main numbers; empty before 11 May 2013)
+  - `jackpot` — Top prize for matching 5 numbers (does not roll over)
+  - `currency` — Currency of the top prize
+- Only the main draw is included; it has been called The Big Win since August 2023. The free Superdraw is not part of this dataset.
+- The main numbers have always been 5 from 1–50. The Bonus Ball was added on 11 May 2013 (draw 114), so `bonus_ball` is empty for draws 1–113. Players do not pick it.
+- The top prize is £25,000 since 31 July 2018 (draw 1099) and was £100,000 before that. Four early draws offered more: £200,000 on 10 and 24 December 2011 and 18 February 2012, £250,000 on 21 January 2012.
+- The top prize does not roll over and is shared if several tickets match 5 numbers. The operator does not publish the number of winners, so there is no `jackpot_winners` column.
+- Draws were held on Saturdays only until October 2012, then on Wednesdays and Saturdays. Thursday was added in August 2015, Tuesday and Friday at the end of October 2015, Sunday and Monday in June 2025.
+- `draw_number` counts every draw since the first one without gaps. The official website does not number its draws.
 
 ## Extended data
 
